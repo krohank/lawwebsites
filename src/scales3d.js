@@ -3,9 +3,8 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Vector2, Vector3, Color, Quaternion,
   LatheGeometry, CylinderGeometry, TorusGeometry, SphereGeometry, BoxGeometry, TubeGeometry,
   PlaneGeometry, CircleGeometry, CatmullRomCurve3, MeshStandardMaterial, MeshBasicMaterial,
-  PMREMGenerator, DirectionalLight, CanvasTexture, BufferGeometry, Float32BufferAttribute,
-  Points, PointsMaterial, InstancedMesh, Matrix4, ACESFilmicToneMapping, SRGBColorSpace,
-  DoubleSide, BackSide, AdditiveBlending
+  PMREMGenerator, DirectionalLight, CanvasTexture, InstancedMesh, Matrix4,
+  ACESFilmicToneMapping, SRGBColorSpace, DoubleSide, BackSide
 } from 'three';
 
 export function mount(host, opts = {}) {
@@ -128,16 +127,6 @@ export function mount(host, opts = {}) {
   const shadow = new Mesh(new CircleGeometry(1.75, 48), new MeshBasicMaterial({ map: new CanvasTexture(cv), transparent: true, depthWrite: false }));
   shadow.rotation.x = -Math.PI / 2; shadow.position.y = -.005; root.add(shadow);
 
-  /* drifting gold dust */
-  const dot = document.createElement('canvas'); dot.width = dot.height = 64;
-  const dx = dot.getContext('2d'), dg = dx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  dg.addColorStop(0, 'rgba(255,226,168,1)'); dg.addColorStop(1, 'rgba(255,226,168,0)'); dx.fillStyle = dg; dx.fillRect(0, 0, 64, 64);
-  const n = 90, pos = [];
-  for (let i = 0; i < n; i++) pos.push((Math.random() - .5) * 5.4, Math.random() * 3.6, (Math.random() - .5) * 3);
-  const dustG = new BufferGeometry(); dustG.setAttribute('position', new Float32BufferAttribute(pos, 3));
-  const dust = new Points(dustG, new PointsMaterial({ size: .055, map: new CanvasTexture(dot), transparent: true, opacity: .65, depthWrite: false, blending: AdditiveBlending }));
-  scene.add(dust);
-
   /* motion: damped spring on the beam, drag to turn */
   let angle = .17, vel = 0, pointer = null, yaw = -.35, yawTarget = -.35, dragging = false, lastX = 0, idleT = 0;
   const onMove = e => {
@@ -182,7 +171,6 @@ export function mount(host, opts = {}) {
     if (auto !== null) yawTarget += (auto - yawTarget) * Math.min(1, dt * .9);
     yaw += (yawTarget - yaw) * (once ? 1 : Math.min(1, dt * 6));
     root.rotation.y = yaw;
-    dust.rotation.y = t * .035; dust.position.y = Math.sin(t * .3) * .08;
     renderer.render(scene, camera);
     if (running && !once) raf = requestAnimationFrame(frame);
   }
