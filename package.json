@@ -1,0 +1,17 @@
+{
+  "name": "uk-law-firm-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Demo website for a UK law firm: single self-contained HTML page with 3D hero and fee estimator.",
+  "scripts": {
+    "build": "python3 src/build.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "^5.3.0",
+    "@fontsource/libre-caslon-display": "^5.3.0",
+    "@fontsource/libre-caslon-text": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.84.0",
+    "three": "^0.170.0"
+  }
+}
