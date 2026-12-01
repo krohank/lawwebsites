@@ -11,7 +11,8 @@ Static pages, one serverless function for enquiries, and no third-party requests
 - Legal fee estimator and a Stamp Duty calculator for England and Northern Ireland
 - Callback forms and a 15-minute call request with a calendar file
 - Cookie consent bar with Accept, Reject and Manage options
-- "Add your branding" panel: firm name, contact details, SRA number, colour theme, logo and photo
+- Name box on the homepage: a prospect types a firm name and sees it on the logo, door plate and footer
+- "Add your name" panel: firm name, contact details, SRA number, colour theme, logo and photo
 
 ## Deploy on Vercel
 
@@ -68,7 +69,7 @@ Logo and photo uploads are previews and clear when the page reloads.
 - [ ] Ask the firm's compliance lead to complete the legal page templates
 - [ ] Connect enquiry delivery, add a rate limit and send a test from the live domain
 - [ ] Confirm the Stamp Duty rates and add new bank holidays in `src/app.js` each year
-- [ ] Remove the demo notice bar, branding panel and demo wording, with the matching code
+- [ ] Remove the demo notice bar, name box, branding panel and demo wording, with the matching code
 - [ ] Remove the `noindex` meta tag in `src/build.py`
 - [ ] Give each page its own address if search ranking matters (pages now use `#` routes)
 

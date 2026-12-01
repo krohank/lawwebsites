@@ -143,7 +143,7 @@ def header():
   <p class="sr-only">{escape(TICKER)}</p>
   <div class="ticker-view" aria-hidden="true"><div class="ticker-track">{ticks}</div></div>
   <button class="ticker-pause" type="button" aria-label="Pause the moving notice" aria-pressed="false">{ico("pause")}</button>
-  <button class="brand-open" id="brandBtn" type="button" aria-expanded="false" aria-controls="panel">{ico("palette")}<span>Add your branding</span></button>
+  <button class="brand-open" id="brandBtn" type="button" aria-expanded="false" aria-controls="panel">{ico("palette")}<span>Add your name</span></button>
 </div>
 <header class="top"><div class="wrap top-in">
   {brand_block()}
@@ -333,6 +333,12 @@ def home():
     <p class="hero-sub">Specialist UK Solicitors offering clear, practical legal advice for individuals and businesses.</p>
     <div class="actions"><button class="btn btn-gold" type="button" data-goto="home:sec-book" data-focus="name">Request a Free Callback</button>
     <button class="btn btn-line" type="button" data-goto="home:sec-areas">Explore Practice Areas</button></div>
+    <form class="tryname" id="tryForm">
+      <label for="tryName">See this website with your firm's name</label>
+      <div><input class="control" id="tryName" type="text" maxlength="60" placeholder="Type your firm name" autocomplete="organization" enterkeyhint="done">
+      <button class="btn btn-navy" type="submit">Preview</button></div>
+      <p>It goes on the logo, door plate and footer. It stays in your browser. <button type="button" id="tryMore">Add logo and colours</button></p>
+    </form>
     <p class="hero-call">Or call {tel(PHONE)}, {HOURS}.</p>
   </div>
   <div class="hero-art">
@@ -589,7 +595,7 @@ def body_html():
 </main>
 {footer()}
 {overlays()}
-<noscript><style>.door-btn,.scales-hint,.brand-open,.calc,.mobilebar [data-book]{{display:none}}</style></noscript>'''
+<noscript><style>.door-btn,.scales-hint,.brand-open,.tryname,.calc,.mobilebar [data-book]{{display:none}}</style></noscript>'''
 
 
 def document(head, body, scripts):
@@ -600,7 +606,7 @@ def document(head, body, scripts):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>[Your Firm Name] | UK Solicitors (Demo)</title>
 <meta name="description" content="{DESCRIPTION}">
-<meta property="og:title" content="[Your Firm Name] | UK Solicitors (Demo)">
+<meta property="og:title" content="UK Solicitors Website Demo">
 <meta property="og:description" content="{DESCRIPTION}">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">

@@ -73,7 +73,9 @@ a:hover>.textlink,.textlink:hover{text-decoration-thickness:2px}
 .brand-mark img{width:100%;height:100%;object-fit:contain;background:#fff;padding:4px}
 .brand-name{display:block;font-family:var(--serif);font-size:1.32rem;line-height:1.15;overflow-wrap:anywhere}
 .brand-type{display:block;font-size:13px;color:var(--slate);line-height:1.3}
-.top-phone{display:flex;align-items:center;gap:12px;text-decoration:none;text-align:right}
+.top-phone{display:flex;align-items:center;gap:12px;text-decoration:none;text-align:right;white-space:nowrap}
+.top-in>.btn{white-space:nowrap}
+.brand-name.long{font-size:1.1rem}
 .top-phone .icon{color:var(--gold-ink);width:22px;height:22px}
 .top-phone small{display:block;font-size:12.5px;color:var(--slate);line-height:1.2}
 .top-phone b{display:block;font-size:19px;font-weight:600;color:var(--navy);white-space:nowrap;line-height:1.35}
@@ -124,11 +126,18 @@ section,.calc,.calc-card,[id$="-calc"]{scroll-margin-top:68px}
 /* hero */
 .hero{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:clamp(580px,calc(100svh - 176px),760px)}
 .hero-copy{align-self:center;min-width:0;padding:56px clamp(24px,4vw,64px) 56px max(var(--pad),calc((100cqw - var(--wrap)) / 2))}
-.hero h1,.hero-copy .actions,.hero-call{max-width:640px}
+.hero h1,.hero-copy .actions,.tryname,.hero-call{max-width:640px}
 .hero h1{font-size:clamp(2.5rem,4.4vw,4.05rem);line-height:1.08;color:var(--navy)}
 .hero-sub{font-size:clamp(1.08rem,1.4vw,1.22rem);color:var(--slate);margin:22px 0 32px;max-width:33em}
 .hero-call{margin:28px 0 0;padding-top:22px;border-top:1px solid var(--rule);color:var(--slate);font-size:15.5px}
 .hero-call a{color:var(--navy);font-weight:600;white-space:nowrap}
+.tryname{margin:26px 0 0;padding:16px 18px;border:1px dashed var(--gold);border-radius:2px;background:var(--paper);scroll-margin-top:90px}
+.tryname label{display:block;font-weight:600;color:var(--navy);margin-bottom:9px}
+.tryname>div{display:flex;gap:10px}
+.tryname .control{flex:1;min-width:0}
+.tryname p{margin:9px 0 0;font-size:13.5px;color:var(--slate)}
+.tryname p button{border:0;background:none;padding:0;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tryname+.hero-call{border-top:0;padding-top:0;margin-top:18px}
 
 /* hero: the 3D front door */
 .hero-art{position:relative;overflow:hidden;background:#cfcbc2;min-height:480px;isolation:isolate}
@@ -145,7 +154,7 @@ section,.calc,.calc-card,[id$="-calc"]{scroll-margin-top:68px}
 .leaf-edge{position:absolute;right:0;top:0;bottom:0;width:22px;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,#050d1d,#1b3763)}
 /* warm light from the open door falling on the step */
 .spill{position:absolute;pointer-events:none;mix-blend-mode:screen;opacity:var(--spill,0);background:radial-gradient(closest-side,rgba(255,184,92,.7),rgba(255,184,92,0))}
-.plate{position:absolute;overflow:hidden;pointer-events:none}
+.plate{position:absolute;overflow:hidden;cursor:text}
 .plate text{font-family:var(--serif);text-anchor:middle}
 .door-btn{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:5;background:var(--navy-deep);color:#fff;border:1px solid var(--gold-hi);white-space:nowrap}
 .door-btn:hover{background:var(--navy-2)}
@@ -478,6 +487,7 @@ body.has-banner .mobilebar{display:none}
   .brand-mark{width:42px;height:42px}
   .brand-mark svg{width:30px;height:30px}
   .brand-name{font-size:1.12rem}
+  .brand-name.long{font-size:.92rem;line-height:1.12}
   .hero{grid-template-columns:1fr;min-height:0}
   .hero-copy{padding:40px var(--pad) 36px}
   .hero-art{height:min(118vw,720px);min-height:0}
@@ -495,8 +505,8 @@ body.has-banner .mobilebar{display:none}
 }
 @media (max-width:720px){
   body{font-size:16.5px}
-  .demo-strip .brand-open{padding:0;width:46px}
-  .demo-strip .brand-open span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .demo-strip .brand-open{padding:0 11px;font-size:12.5px;white-space:nowrap}
+  .demo-strip .brand-open .icon{display:none}
   .sec-head.split{grid-template-columns:1fr;gap:14px}
   .score{justify-content:flex-start}
   .areas,.reviews,.posts,.values,.helplist,.row2,.sra{grid-template-columns:1fr}
@@ -555,4 +565,4 @@ body.has-banner .mobilebar{display:none}
   .ticker-track span+span{display:none}
   .demo-strip .ticker-pause{display:none}
 }
-@media print{.demo-strip,.nav,.cookies,.mobilebar,.door-btn,.panel{display:none!important}}
+@media print{.demo-strip,.nav,.cookies,.mobilebar,.door-btn,.tryname,.panel{display:none!important}}

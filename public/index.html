@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>[Your Firm Name] | UK Solicitors (Demo)</title>
 <meta name="description" content="Demo website for a UK law firm with practice areas, sample fees, a Stamp Duty calculator and callback requests.">
-<meta property="og:title" content="[Your Firm Name] | UK Solicitors (Demo)">
+<meta property="og:title" content="UK Solicitors Website Demo">
 <meta property="og:description" content="Demo website for a UK law firm with practice areas, sample fees, a Stamp Duty calculator and callback requests.">
 <meta property="og:type" content="website">
 <meta name="robots" content="noindex">
@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%230B1E3A'/%3E%3Cpath d='M5 23a11 11 0 0 1 22 0M12 23a4 4 0 0 1 8 0M5 23h22M16 19v-7M13 20l-5-5M19 20l5-5' fill='none' stroke='%23D8BE88' stroke-width='1.8'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/franklin.cfaf56855c.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/caslon-display.e2536afffc.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.672f52f58c.css">
+<link rel="stylesheet" href="assets/site.adb56570e5.css">
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
@@ -24,7 +24,7 @@
   <p class="sr-only">LIVE DEMO PREVIEW: This design can be fully customised with your firm&#x27;s branding, SRA badge, and content within 7 days.</p>
   <div class="ticker-view" aria-hidden="true"><div class="ticker-track"><span>LIVE DEMO PREVIEW: This design can be fully customised with your firm&#x27;s branding, SRA badge, and content within 7 days.</span><span>LIVE DEMO PREVIEW: This design can be fully customised with your firm&#x27;s branding, SRA badge, and content within 7 days.</span></div></div>
   <button class="ticker-pause" type="button" aria-label="Pause the moving notice" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
-  <button class="brand-open" id="brandBtn" type="button" aria-expanded="false" aria-controls="panel"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Add your branding</span></button>
+  <button class="brand-open" id="brandBtn" type="button" aria-expanded="false" aria-controls="panel"><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Add your name</span></button>
 </div>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 26a15 15 0 0 1 30 0"/><path d="M13 26a5 5 0 0 1 10 0"/><path d="M2 26h32M18 21V11M14.5 22.500 7.400 15.400M21.500 22.500l7.1-7.100M13 25.200 3.800 22.800M23 25.200l9.2-2.4"/><path d="M6 31h24"/></svg></span><span><span class="brand-name" data-b="logo">[Your Firm Logo]</span><span class="brand-type" data-b="type">Solicitors</span></span></a>
@@ -50,6 +50,12 @@
     <p class="hero-sub">Specialist UK Solicitors offering clear, practical legal advice for individuals and businesses.</p>
     <div class="actions"><button class="btn btn-gold" type="button" data-goto="home:sec-book" data-focus="name">Request a Free Callback</button>
     <button class="btn btn-line" type="button" data-goto="home:sec-areas">Explore Practice Areas</button></div>
+    <form class="tryname" id="tryForm">
+      <label for="tryName">See this website with your firm's name</label>
+      <div><input class="control" id="tryName" type="text" maxlength="60" placeholder="Type your firm name" autocomplete="organization" enterkeyhint="done">
+      <button class="btn btn-navy" type="submit">Preview</button></div>
+      <p>It goes on the logo, door plate and footer. It stays in your browser. <button type="button" id="tryMore">Add logo and colours</button></p>
+    </form>
     <p class="hero-call">Or call <a data-tel href="tel:02079460123"><span data-b="phone">020 7946 0123</span></a>, Monday to Friday, 9am to 5.30pm.</p>
   </div>
   <div class="hero-art">
@@ -598,7 +604,7 @@
   <div class="field"><label for="photoFile">Hero photo (replaces the 3D door)</label><input class="control" id="photoFile" type="file" accept="image/*"></div>
   <div class="actions"><button class="btn btn-gold btn-sm" type="submit">View Website</button><button class="btn btn-line btn-sm" type="button" id="shareBtn">Copy Share Link</button><button class="btn btn-line btn-sm" type="button" id="resetBtn">Reset</button></div></form></div></aside>
 <div class="toast" id="toast" role="status" hidden></div>
-<noscript><style>.door-btn,.scales-hint,.brand-open,.calc,.mobilebar [data-book]{display:none}</style></noscript>
-<script src="assets/app.e2dafd1920.js"></script>
+<noscript><style>.door-btn,.scales-hint,.brand-open,.tryname,.calc,.mobilebar [data-book]{display:none}</style></noscript>
+<script src="assets/app.ebbffdf055.js"></script>
 </body>
 </html>

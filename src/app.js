@@ -174,17 +174,18 @@ const door = (() => {
     });
     const size = lines.length === 1 ? 40 : lines.length === 2 ? 37 : 30;
     const lh = size * 1.08;
-    let y = (pr.h - (lines.length * lh + 44)) / 2 + size * .85;
+    let y = (pr.h - (lines.length * lh + (type ? 44 : 0))) / 2 + size * .85;
     const nodes = [];
     lines.forEach(l => { nodes.push(...put(l, y, size)); y += lh; });
     const widest = Math.max(...nodes.map(t => t.getComputedTextLength() || 0));
     const max = pr.w - 56;
     if (widest > max) nodes.forEach(t => { t.style.fontSize = (size * max / widest) + 'px'; });
+    if (!type) return;
     const rule = document.createElementNS(ns, 'path');
     rule.setAttribute('d', `M${pr.w / 2 - 34} ${y - size * .55}h68`);
     rule.setAttribute('stroke', '#4A3510'); rule.setAttribute('stroke-width', '1.4');
     plate.appendChild(rule);
-    put((type || 'Solicitors'), y - size * .55 + 29, 21, '.04em');
+    put(type, y - size * .55 + 29, 21, '.04em');
   }
 
   /* the door opens a little on scroll or hover, further on click, and fully on "Step inside" */
@@ -577,6 +578,12 @@ function applyBrand() {
   const firm = (brand.firm || '').trim();
   set('firm', firm || '[Your Firm Name]'); set('firmshort', firm || '[Firm Name]'); set('logo', firm || '[Your Firm Logo]');
   ['type', 'phone', 'email', 'address', 'sra'].forEach(k => set(k, val(k)));
+  $$('.brand-name').forEach(el => el.classList.toggle('long', firm.length > 24));
+  /* "Smith & Co Solicitors" needs no second "Solicitors" under it */
+  const repeats = !!firm && firm.toLowerCase().includes(val('type').toLowerCase());
+  $$('[data-b="type"]').forEach(el => { el.hidden = repeats; });
+  /* the homepage name box and the panel share one value */
+  [$('#tryName'), $('#p-firm')].forEach(el => { if (el !== document.activeElement) el.value = brand.firm || ''; });
   $$('a[data-tel]').forEach(a => { a.href = telHref(); });
   $$('a[data-mail]').forEach(a => { a.href = mailHref(); });
   const theme = ['gold', 'bronze', 'champagne'].includes(val('theme')) ? val('theme') : 'gold';
@@ -588,7 +595,7 @@ function applyBrand() {
     else if (firm) { m.innerHTML = ''; const s = document.createElement('span'); s.textContent = initials(firm); s.style.cssText = 'font:21px var(--serif);'; m.appendChild(s); }
     else m.innerHTML = defaultMark;
   });
-  door.engrave(firm, val('type'));
+  door.engrave(firm, repeats ? '' : val('type'));
   setTitle();
 }
 (() => {
@@ -601,6 +608,21 @@ function applyBrand() {
     if (on) (finePointer ? $('.control', panel) : $('#panelClose')).focus(); else openBtn.focus({ preventScroll: true });
   };
   openBtn.addEventListener('click', () => toggle(panel.hidden));
+  const tryForm = $('#tryForm'), tryName = $('#tryName');
+  $('#tryMore').addEventListener('click', e => { e.stopPropagation(); toggle(true); });
+  tryName.addEventListener('input', () => { brand.firm = tryName.value; store.set('lf-brand', brand); applyBrand(); });
+  tryForm.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!tryName.value.trim()) { tryName.focus(); return; }
+    tryName.blur(); door.leave();
+    /* show the nameplate: below the box on narrow screens, beside it on wide ones */
+    if (matchMedia('(max-width: 1020px)').matches) $('.hero-art').scrollIntoView({ behavior: smooth, block: 'center' });
+    else window.scrollTo({ top: 0, behavior: smooth });
+  });
+  $('.plate').addEventListener('click', () => {
+    tryForm.scrollIntoView({ behavior: smooth, block: 'center' });
+    tryName.focus({ preventScroll: true });
+  });
   $('#panelClose').addEventListener('click', () => toggle(false));
   KEYS.filter(k => k !== 'theme').forEach(k => { if (brand[k]) form.elements[k].value = brand[k]; });
   form.addEventListener('submit', e => { e.preventDefault(); toggle(false); });
